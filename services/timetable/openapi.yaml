@@ -4,26 +4,135 @@ info:
   description: Timetable interaction
   version: 1.0.0
 servers:
-  - url: 'https'
+  - url: 'http://localhost'
 security:
-  - bearerAuth: []
+  - bearerAuth: [ ]
 paths:
   /timetable:
     get:
-     summary: load personal timetable
-     operationId: loadTimetable
-     tags: [Timetable]
-     responses:
-      "200":
-        description: timetable successfully loaded
-        content:
-         application/json:
-           schema:
-             $ref: '#/components/schemas/Timetable'
-      "400":
-        $ref: '#/components/schemas/Problem'
-      "401":
-        $ref: '#/components/schemas/Problem'
+      summary: load personal timetable
+      operationId: loadTimetable
+      tags: [ Timetable ]
+      responses:
+        "200":
+          description: timetable successfully loaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Timetable'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+
+#  /event:
+#    post:
+#     summary: create a new custom event
+#     operationId: createEvent
+#     tags: [Event]
+#     requestBody:
+#       required: true
+#       content:
+#         application/json:
+#           schema:
+#             $ref: '#/components/schemas/CreateEventRequest'
+#     responses:
+#      "201":
+#        description: event successfully created
+#        content:
+#         application/json:
+#           schema:
+#             $ref: '#/components/schemas/EventResponse'
+#      "400":
+#        $ref: '#/components/schemas/Problem'
+#      "401":
+#        $ref: '#/components/schemas/Problem'
+#
+#  /event/{eventId}:
+#    put:
+#     summary: update a custom event
+#     operationId: updateEvent
+#     tags: [Event]
+#     parameters:
+#       - name: eventId
+#         in: path
+#         required: true
+#         schema:
+#           type: string
+#           format: uuid
+#     requestBody:
+#       required: true
+#       content:
+#         application/json:
+#           schema:
+#             $ref: '#/components/schemas/UpdateEventRequest'
+#     responses:
+#      "200":
+#        description: event successfully updated
+#        content:
+#         application/json:
+#           schema:
+#             $ref: '#/components/schemas/EventResponse'
+#      "400":
+#        $ref: '#/components/schemas/Problem'
+#      "401":
+#        $ref: '#/components/schemas/Problem'
+#      "404":
+#        $ref: '#/components/schemas/Problem'
+#    delete:
+#     summary: delete a custom event
+#     operationId: deleteEvent
+#     tags: [Event]
+#     parameters:
+#       - name: eventId
+#         in: path
+#         required: true
+#         schema:
+#           type: string
+#           format: uuid
+#     responses:
+#      "204":
+#        description: event successfully deleted
+#      "400":
+#        $ref: '#/components/schemas/Problem'
+#      "401":
+#        $ref: '#/components/schemas/Problem'
+#      "404":
+#        $ref: '#/components/schemas/Problem'
+#
+#  /event/{eventId}/ok:
+#    post:
+#     summary: mark event as read
+#     operationId: markEventAsRead
+#     tags: [Event]
+#     parameters:
+#       - name: eventId
+#         in: path
+#         required: true
+#         schema:
+#           type: string
+#           format: uuid
+#     responses:
+#      "200":
+#        description: event successfully marked as read
+#        content:
+#         application/json:
+#           schema:
+#             $ref: '#/components/schemas/Event'
+#      "400":
+#        $ref: '#/components/schemas/Problem'
+#      "401":
+#        $ref: '#/components/schemas/Problem'
+#      "404":
+#        $ref: '#/components/schemas/Problem'
 
 components:
   securitySchemes:
@@ -35,7 +144,7 @@ components:
   schemas:
     Timetable:
       type: object
-      required: [events]
+      required: [ events ]
       properties:
         name:
           type: string
@@ -50,7 +159,7 @@ components:
 
     Event:
       type: object
-      required: [event_id, start_time, end_time, description, location]
+      required: [ event_id, start_time, end_time, description, location ]
       properties:
         id:
           type: string
@@ -108,6 +217,14 @@ components:
         location:
           type: string
           example: 'P-222'
+
+    CreateEventRequest:
+      type: object
+      description: Placeholder for create event request schema
+
+    UpdateEventRequest:
+      type: object
+      description: Placeholder for update event request schema
 
     Problem:
       type: object
